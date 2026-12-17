@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="relative bg-gradient-to-br from-teal-50 via-white to-slate-50 py-16 lg:py-24 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-teal-400 via-white to-slate-400 py-16 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold mb-5">
