@@ -6,7 +6,8 @@ import {
   Clock,
   CheckCircle2,
   Send,
-  
+  Loader2,
+
 } from "lucide-react";
 import Button from "../components/Button";
 
@@ -22,7 +23,7 @@ export default function Contact() {
   const [formData, setFormData] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
-
+  const [isLoading, setIsLoading] = useState(false);
   const validate = () => {
     const newErrors = {};
     if (!formData.name.trim()) {
@@ -62,14 +63,18 @@ export default function Contact() {
     }
 
     setErrors({});
-    setSubmitted(true);
-    setFormData(initialForm);
+    setIsLoading(true);
+
+    setTimeout(() => {
+      setIsLoading(false);
+      setSubmitted(true);
+      setFormData(initialForm);
+    }, 1000);
   };
 
   return (
     <div className="bg-slate-50 py-14 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="inline-block px-3 py-1 mb-3 text-xs font-semibold uppercase tracking-wider rounded-full bg-teal-100 text-teal-800">
             Get In Touch
@@ -84,7 +89,6 @@ export default function Contact() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-          {/* Left: Contact Info Card */}
           <div className="lg:col-span-2 bg-slate-900 text-white p-8 rounded-2xl flex flex-col justify-between">
             <div>
               <h2 className="text-xl font-bold mb-2">Clinic Information</h2>
@@ -139,54 +143,52 @@ export default function Contact() {
               </ul>
             </div>
 
-            {/* Social Media Links */}
             <div className="mt-10 pt-6 border-t border-slate-800">
-  <p className="text-xs uppercase tracking-wider text-slate-400 mb-3">
-    Follow Us
-  </p>
-  <div className="flex items-center gap-3">
-    <a
-      href="https://instagram.com"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Instagram"
-      className="p-2.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-teal-600 hover:text-white transition-colors"
-    >
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-      </svg>
-    </a>
-    <a
-      href="https://facebook.com"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Facebook"
-      className="p-2.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-teal-600 hover:text-white transition-colors"
-    >
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-      </svg>
-    </a>
-    <a
-      href="https://linkedin.com"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="LinkedIn"
-      className="p-2.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-teal-600 hover:text-white transition-colors"
-    >
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <rect width="4" height="12" x="2" y="9" />
-        <circle cx="4" cy="4" r="2" />
-      </svg>
-    </a>
-  </div>
-</div>
+              <p className="text-xs uppercase tracking-wider text-slate-400 mb-3">
+                Follow Us
+              </p>
+              <div className="flex items-center gap-3">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="p-2.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-teal-600 hover:text-white transition-colors"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook"
+                  className="p-2.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-teal-600 hover:text-white transition-colors"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-2.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-teal-600 hover:text-white transition-colors"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Right: Contact Form */}
           <div className="lg:col-span-3 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
             {submitted && (
               <div className="mb-6 p-4 rounded-xl bg-teal-50 border border-teal-200 flex items-start gap-3 text-teal-800">
@@ -203,7 +205,6 @@ export default function Contact() {
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Name */}
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Full Name *
@@ -214,16 +215,14 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Aarav Sharma"
-                    className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                      errors.name ? "border-red-500" : "border-slate-300"
-                    }`}
+                    className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${errors.name ? "border-red-500" : "border-slate-300"
+                      }`}
                   />
                   {errors.name && (
                     <p className="mt-1 text-xs text-red-600">{errors.name}</p>
                   )}
                 </div>
 
-                {/* Phone */}
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Phone Number *
@@ -234,9 +233,8 @@ export default function Contact() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="e.g. 9876543210"
-                    className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                      errors.phone ? "border-red-500" : "border-slate-300"
-                    }`}
+                    className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${errors.phone ? "border-red-500" : "border-slate-300"
+                      }`}
                   />
                   {errors.phone && (
                     <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
@@ -245,7 +243,6 @@ export default function Contact() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Email */}
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Email Address *
@@ -256,16 +253,14 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                      errors.email ? "border-red-500" : "border-slate-300"
-                    }`}
+                    className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${errors.email ? "border-red-500" : "border-slate-300"
+                      }`}
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-red-600">{errors.email}</p>
                   )}
                 </div>
 
-                {/* Appointment Enquiry Option */}
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Enquiry Type
@@ -284,7 +279,6 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Message */}
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1.5">
                   Message / Symptoms *
@@ -295,17 +289,28 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Briefly describe your pain, injury, or preferred appointment time..."
-                  className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                    errors.message ? "border-red-500" : "border-slate-300"
-                  }`}
+                  className={`w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${errors.message ? "border-red-500" : "border-slate-300"
+                    }`}
                 />
                 {errors.message && (
                   <p className="mt-1 text-xs text-red-600">{errors.message}</p>
                 )}
               </div>
 
-              <Button type="submit" className="w-full sm:w-auto">
-                Send Message <Send className="w-4 h-4" />
+              <Button
+                type="submit"
+                disabled={isLoading}
+                className="w-full sm:w-auto disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" /> Sending...
+                  </>
+                ) : (
+                  <>
+                    Send Message <Send className="w-4 h-4" />
+                  </>
+                )}
               </Button>
             </form>
           </div>

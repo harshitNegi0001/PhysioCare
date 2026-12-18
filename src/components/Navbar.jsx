@@ -16,7 +16,6 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-white/60 backdrop-blur border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
           <Link to="/" className="flex items-center gap-2 text-slate-900">
             <div className="p-2 rounded-lg bg-teal-600 text-white">
               <HeartPulse className="w-5 h-5" />
@@ -26,7 +25,6 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <NavLink
@@ -45,14 +43,13 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Desktop CTA */}
+          
           <div className="hidden md:block">
             <Button to="/contact" className="py-2.5 px-5">
               Book Appointment
             </Button>
           </div>
 
-          {/* Mobile Hamburger Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
@@ -63,7 +60,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       {isOpen && (
         <div className="md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
           {navLinks.map((link) => (
